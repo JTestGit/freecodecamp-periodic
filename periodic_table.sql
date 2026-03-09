@@ -39,7 +39,6 @@ ALTER TABLE public.elements OWNER TO freecodecamp;
 
 CREATE TABLE public.properties (
     atomic_number integer NOT NULL,
-    type character varying(30),
     atomic_mass numeric NOT NULL,
     melting_point_celsius numeric NOT NULL,
     boiling_point_celsius numeric NOT NULL,
@@ -74,7 +73,6 @@ COPY public.elements (atomic_number, symbol, name) FROM stdin;
 6	C	Carbon
 7	N	Nitrogen
 8	O	Oxygen
-1000	Mt	moTanium
 9	F	Fluorine
 10	Ne	Neon
 \.
@@ -84,18 +82,17 @@ COPY public.elements (atomic_number, symbol, name) FROM stdin;
 -- Data for Name: properties; Type: TABLE DATA; Schema: public; Owner: freecodecamp
 --
 
-COPY public.properties (atomic_number, type, atomic_mass, melting_point_celsius, boiling_point_celsius, type_id) FROM stdin;
-4	metal	9.0122	1287	2470	1
-3	metal	6.94	180.54	1342	1
-8	nonmetal	15.999	-218	-183	2
-7	nonmetal	14.007	-210.1	-195.8	2
-6	nonmetal	12.011	3550	4027	2
-2	nonmetal	4.0026	-272.2	-269	2
-1	nonmetal	1.008	-259.1	-252.9	2
-1000	metalloid	1	10	100	3
-5	metalloid	10.81	2075	4000	3
-9	nonmetal	18.998	-220	-188.1	2
-10	nonmetal	20.18	-248.6	-246.1	2
+COPY public.properties (atomic_number, atomic_mass, melting_point_celsius, boiling_point_celsius, type_id) FROM stdin;
+4	9.0122	1287	2470	1
+3	6.94	180.54	1342	1
+8	15.999	-218	-183	2
+7	14.007	-210.1	-195.8	2
+6	12.011	3550	4027	2
+2	4.0026	-272.2	-269	2
+1	1.008	-259.1	-252.9	2
+5	10.81	2075	4000	3
+9	18.998	-220	-188.1	2
+10	20.18	-248.6	-246.1	2
 \.
 
 
