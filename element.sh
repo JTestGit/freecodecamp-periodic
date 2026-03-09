@@ -1,5 +1,6 @@
 #!/bin/bash
 PSQL="psql --username=freecodecamp --dbname=periodic_table -t --no-align -c"
+
 ARG1=$1
 
 if [[ -z $ARG1 ]]; then
@@ -7,22 +8,11 @@ if [[ -z $ARG1 ]]; then
   exit 0
 fi
 
+# Determine if ARG1 is a number
 if [[ $ARG1 =~ ^[0-9]+$ ]]; then
-  # Numeric input → query atomic_number
-  RESULT=$($PSQL "
-    SELECT e.atomic_number, e.name, e.symbol, p.type, p.atomic_mass, p.melting_point_celsius, p.boiling_point_celsius
-    FROM elements e
-    JOIN properties p USING (atomic_number)
-    WHERE e.atomic_number=$ARG1;
-  ")
+  RESULT=$($PSQL "SELECT e.atomic_number, e.symbol, e.name, t.type, p.atomic_mass, p.melting_point_celsius, p.boiling_point_celsius FROM elements e JOIN properties p USING (atomic_number) JOIN types t USING(type_id) WHERE e.atomic_number=$ARG1;")
 else
-  # Non-numeric input → query symbol or name
-  RESULT=$($PSQL "
-    SELECT e.atomic_number, e.name, e.symbol, p.type, p.atomic_mass, p.melting_point_celsius, p.boiling_point_celsius
-    FROM elements e
-    JOIN properties p USING (atomic_number)
-    WHERE e.symbol='$ARG1' OR e.name='$ARG1';
-  ")
+  RESULT=$($PSQL "SELECT e.atomic_number, e.symbol, e.name, t.type, p.atomic_mass, p.melting_point_celsius, p.boiling_point_celsius FROM elements e JOIN properties p USING (atomic_number) JOIN types t USING(type_id) WHERE e.symbol='$ARG1' OR e.name='$ARG1'")
 fi
 
 if [[ -z $RESULT ]]; then
@@ -30,6 +20,6 @@ if [[ -z $RESULT ]]; then
   exit 0
 fi
 
-read ATOMIC_NUMBER NAME SYMBOL TYPE MASS MELT BOIL <<< $(echo $RESULT | tr '|' ' ')
+IFS='|' read ATOMIC_NUMBER SYMBOL NAME TYPE ATOMIC_MASS MELT BOIL <<< "$RESULT"
 
-echo "The element with atomic number $ATOMIC_NUMBER is $NAME ($SYMBOL). It's a $TYPE, with a mass of $MASS amu. $NAME has a melting point of $MELT celsius and a boiling point of $BOIL celsius."
+echo "The element with atomic number $ATOMIC_NUMBER is $NAME ($SYMBOL). It's a $TYPE, with a mass of $ATOMIC_MASS amu. $NAME has a melting point of $MELT celsius and a boiling point of $BOIL celsius."
